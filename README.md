@@ -9,11 +9,15 @@ shows. Kid Panel sidesteps that. The person gets a link to a simple page; the
 page's server side decides what they may see and do, and they never hold a
 token that works anywhere else.
 
+**Status:** active and in use; small and stable (latest release v0.4.0). It is a custom
+integration, not part of Home Assistant.
+
 ## What a panel can do
 
 - **Control** the lights, switches, fans, covers (blinds), input booleans,
   media players, scenes and scripts you choose, with a fixed set of actions per
-  type (toggle, brightness, open/stop/close/position, play/pause, volume, run).
+  type (toggle, brightness, open/stop/close/position, play/pause, next/previous,
+  volume and mute, on/off, run).
 - **Show read-only values** for any entities you choose. A list in an entity's
   `apps` attribute (for example a screen-time sensor) is shown as a table.
 - **Drive a TV** through a `remote` entity with a fixed d-pad: arrows, OK,
@@ -35,9 +39,18 @@ failed logins, so Home Assistant's IP banning applies when it is enabled.
 Requests are capped at 120 per minute per panel. If a link leaks, open the
 panel's **Configure** and tick **Generate a new address**.
 
+## Requirements
+
+- Home Assistant 2026.1.0 or newer.
+- [HACS](https://hacs.xyz/) to install it (or copy `custom_components/kid_panel`
+  into your configuration folder by hand).
+- For the watch app: a Wear OS watch on Wear OS 3 (API 30) or newer, and an
+  Android build setup (there is no prebuilt watch app).
+
 ## Setup
 
 1. Install through HACS (custom repository, type *Integration*), then restart.
+   Updates arrive as GitHub releases, which HACS offers like any other update.
 2. **Settings → Devices & services → Add integration → Kid Panel**, and name it.
 3. Open **Configure** on the new entry, choose what it controls and shows, and
    copy the address shown at the top.
@@ -82,3 +95,7 @@ track works well for a family).
 - The panel shows current values only; it has no history.
 - The page polls every few seconds while it is open.
 - Anyone holding the link has the panel's access, the same as a password would.
+
+## Licence
+
+MIT; see [LICENSE](LICENSE).
